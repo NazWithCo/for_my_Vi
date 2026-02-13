@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Said Yes! 💖</title>
+<link rel="stylesheet" href="css/yes_style.css">
+</head>
+<body>
+<div class="container">
+<h1 class="header_text">Knew you would say yes! 😏❤️</h1>
+
+    <div class="gif_container">
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3c3l5ODh3ZGN6NHhhaDE2Mjg1ZjkwOXczdDFxbWM3dTBtaW9zaiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/9XY4f3FgFTT4QlaYqa/giphy.gif" alt="Happy Cat GIF">
+    </div>
+
+    <!-- The Button that triggers the popup -->
+    <button class="video_button" onclick="openModal()">
+        Watch Our Video 🎥
+    </button>
+</div>
+
+<!-- Video Popup Modal -->
+<div id="videoModal" class="modal_overlay" onclick="closeModal(event)">
+    <div class="modal_content">
+        <span class="close_btn" onclick="closeModal(event)">&times;</span>
+        <video id="localVideo" controls>
+            <source src="videos/valentine_vid.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('localVideo');
+
+    function openModal() {
+        modal.style.display = 'flex';
+        video.play();
+    }
+
+    function closeModal(e) {
+        // Only close if the user clicks the X button or the dark background
+        if (e.target === modal || e.target.classList.contains('close_btn')) {
+            modal.style.display = 'none';
+            video.pause();
+            video.currentTime = 0; // Reset video to start
+        }
+    }
+</script>
+
+
+</body>
+</html>
